@@ -1,0 +1,29 @@
+1)mkdir src
+mkdir src\components
+mkdir src\components\ui
+mkdir src\components\wallet
+mkdir src\components\portfolio
+mkdir src\components\charts
+mkdir src\components\defi
+
+
+2)mkdir src
+mkdir src\hooks
+mkdir src\lib
+mkdir src\types
+mkdir src\styles
+
+# Remove old node_modules and lock file (clean start)
+Remove-Item -Recurse -Force node_modules
+Remove-Item -Force package-lock.json
+
+# Upgrade TypeScript and install core Web3 dependencies
+npm install typescript@^5.1.0 --save-dev --legacy-peer-deps
+npm install ethers wagmi viem @tanstack/react-query @rainbow-me/rainbowkit --legacy-peer-deps
+
+# Install UI and utility libraries
+npm install axios recharts date-fns react-hot-toast framer-motion --legacy-peer-deps
+
+# Install Tailwind CSS and initialize
+npm install -D tailwindcss postcss autoprefixer --legacy-peer-deps
+npx tailwindcss init -p
